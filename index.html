@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Mastery - Learn the Document Object Model</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo"><DOM/></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#intro" data-i18n="nav.intro">Intro</a></li>
+            <li><a href="#selecting" data-i18n="nav.selecting">Selecting</a></li>
+            <li><a href="#content" data-i18n="nav.content">Content</a></li>
+            <li><a href="#attributes" data-i18n="nav.attributes">Attributes</a></li>
+            <li><a href="#creating" data-i18n="nav.creating">Creating</a></li>
+            <li><a href="#traversal" data-i18n="nav.traversal">Traversal</a></li>
+            <li><a href="#events" data-i18n="nav.events">Events</a></li>
+            <li><a href="#delegation" data-i18n="nav.delegation">Delegation</a></li>
+            <li><a href="#styles" data-i18n="nav.styles">Styles</a></li>
+            <li><a href="#playground" data-i18n="nav.playground">Playground</a></li>
+            <li><a href="#performance" data-i18n="nav.performance">Performance</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div class="lang-toggle">
+                <button class="lang-btn active" data-lang="en" data-i18n="lang.en">EN</button>
+                <button class="lang-btn" data-lang="es" data-i18n="lang.es">ES</button>
+            </div>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="title-line" data-i18n="hero.titleLine">Master the</span>
+                <span class="title-highlight" data-i18n="hero.titleHighlight">DOM</span>
+            </h1>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">Your complete guide to the Document Object Model in JavaScript</p>
+            <div class="hero-cta">
+                <a href="#intro" class="btn btn-primary" data-i18n="hero.startLearning">Start Learning</a>
+                <a href="#playground" class="btn btn-secondary" data-i18n="hero.tryPlayground">Try Playground</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="dom-tree">
+                <div class="tree-node root" data-label="document" data-type="document">
+                    <div class="tree-node" data-label="html" data-type="element">
+                        <div class="tree-node" data-label="head" data-type="element">
+                            <div class="tree-node" data-label="title" data-type="element">
+                                <div class="tree-node" data-label="My Page" data-type="text"></div>
+                            </div>
+                        </div>
+                        <div class="tree-node" data-label="body" data-type="element">
+                            <div class="tree-node" data-label="h1" data-type="element">
+                                <div class="tree-node" data-label="Hello" data-type="text"></div>
+                            </div>
+                            <div class="tree-node" data-label="p" data-type="element">
+                                <div class="tree-node" data-label="World" data-type="text"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Section 1: What is the DOM -->
+        <section id="intro" class="section section-intro">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number" data-i18n="intro.number">01</span>
+                    <h2 class="section-title" data-i18n="intro.title">What is the DOM?</h2>
+                </div>
+                <div class="section-content">
+                    <div class="card card-explanation">
+                        <p data-i18n="intro.explanation1">The <strong>Document Object Model (DOM)</strong> is a programming interface for web documents. It represents the page so that programs can change the document structure, style, and content.</p>
+                        <p data-i18n="intro.explanation2">The DOM represents the document as nodes and objects – that way, programming languages can interact with the page.</p>
+                    </div>
+                    <div class="visual-demo">
+                        <div class="demo-box">
+                            <h3 data-i18n="intro.htmlSource">HTML Source</h3>
+                            <pre><code><!DOCTYPE html>
+<html>
+  <head>
+    <title>My Page</title>
+  </head>
+  <body>
+    <h1>Hello World</h1>
+    <p>This is a paragraph.</p>
+  </body>
+</html></code></pre>
+                        </div>
+                        <div class="arrow-animate">→</div>
+                        <div class="demo-box">
+                            <h3 data-i18n="intro.domTree">DOM Tree</h3>
+                            <div class="mini-tree">
+                                <div class="node">Document</div>
+                                <div class="node-children">
+                                    <div class="node"><html></div>
+                                    <div class="node-children">
+                                        <div class="node"><head></div>
+                                        <div class="node"><body></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="key-points">
+                        <div class="point">
+                            <span class="point-icon">🎯</span>
+                            <span class="point-text" data-i18n="intro.point1">The DOM is a tree-like structure</span>
+                        </div>
+                        <div class="point">
+                            <span class="point-icon">🔧</span>
+                            <span class="point-text" data-i18n="intro.point2">JavaScript can manipulate it</span>
+                        </div>
+                        <div class="point">
+                            <span class="point-icon">⚡</span>
+                            <span class="point-text" data-i18n="intro.point3">Changes update the page instantly</span>
+                        </div>
+                    </div>
+                    
+                    <!-- New: Why Learn the DOM -->
+                    <div class="additional-content">
+                        <h3 class="content-subtitle" data-i18n="intro.whyLearnTitle">Why Learn the DOM?</h3>
+                        <div class="reasons-grid">
+                            <div class="reason-item">
+                                <span class="reason-icon">🌐</span>
+                                <span data-i18n="intro.whyLearn1">Build dynamic, interactive websites</span>
+                            </div>
+                            <div class="reason-item">
+                                <span class="reason-icon">📱</span>
+                                <span data-i18n="intro.whyLearn2">Create single-page applications (SPAs)</span>
+                            </div>
+                            <div class="reason-item">
+                                <span class="reason-icon">⚛️</span>
+                                <span data-i18n="intro.whyLearn3">Understand frameworks like React, Vue, Angular</span>
+                            </div>
+                            <div class="reason-item">
+                                <span class="reason-icon">🐛</span>
+                                <span data-i18n="intro.whyLearn4">Debug and fix web applications</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- New: Browser Rendering Process -->
+                    <div class="additional-content">
+                        <h3 class="content-subtitle" data-i18n="intro.renderingTitle">Browser Rendering Process</h3>
+                        <div class="rendering-steps">
+                            <div class="rendering-step">
+                                <div class="step-number" data-i18n="intro.renderingStep1">1. Parse HTML</div>
+                                <p data-i18n="intro.renderingStep1Desc">Browser reads HTML and creates DOM tree</p>
+                            </div>
+                            <div class="rendering-step">
+                                <div class="step-number" data-i18n="intro.renderingStep2">2. Parse CSS</div>
+                                <p data-i18n="intro.renderingStep2Desc">Browser processes CSS and creates CSSOM tree</p>
+                            </div>
+                            <div class="rendering-step">
+                                <div class="step-number" data-i18n="intro.renderingStep3">3. Render Tree</div>
+                                <p data-i18n="intro.renderingStep3Desc">DOM + CSSOM combined into render tree</p>
+                            </div>
+                            <div class="rendering-step">
+                                <div class="step-number" data-i18n="intro.renderingStep4">4. Layout & Paint</div>
+                                <p data-i18n="intro.renderingStep4Desc">Browser calculates positions and paints pixels</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- New: DOM vs HTML -->
+                    <div class="additional-content">
+                        <h3 class="content-subtitle" data-i18n="intro.domVsHtml">DOM vs HTML: What's the Difference?</h3>
+                        <div class="comparison-boxes">
+                            <div class="comparison-box html-box">
+                                <h4>HTML</h4>
+                                <p data-i18n="intro.domVsHtmlHtml">HTML is the source code - it's static text that defines the initial structure of your page.</p>
+                            </div>
+                            <div class="comparison-box dom-box">
+                                <h4>DOM</h4>
+                                <p data-i18n="intro.domVsHtmlDom">DOM is the live representation - it's created by the browser and can be modified by JavaScript.</p>
+                            </div>
+                        </div>
+                        <p class="comparison-note" data-i18n="intro.domVsHtmlExample">When you use JavaScript to change an element, you're modifying the DOM, not the HTML. View source shows HTML, DevTools shows DOM.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Selecting Elements -->
+        <section id="selecting" class="section section-selecting">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number" data-i18n="selecting.number">02</span>
+                    <h2 class="section-title" data-i18n="selecting.title">Selecting Elements</h2>
+                </div>
+                <div class="section-content">
+                    <div class="methods-grid">
+                        <div class="method-card">
+                            <h3 data-i18n="selecting.getById.title">getElementById</h3>
+                            <pre><code data-i18n="selecting.getById.code">const element = document.getElementById('myId');</code></pre>
+                            <p data-i18n="selecting.getById.desc">Returns a single element by its ID</p>
+                            <div class="method-demo">
+                                <button class="demo-btn" data-method="id" data-i18n="selecting.tryIt">Try it!</button>
+                                <div class="demo-result" id="demo-id" data-i18n="selecting.targetElement">Target Element</div>
+                                <div class="demo-feedback" id="feedback-id"></div>
+                            </div>
+                        </div>
+                        <div class="method-card">
+                            <h3 data-i18n="selecting.querySelector.title">querySelector</h3>
+                            <pre><code data-i18n="selecting.querySelector.code">const element = document.querySelector('.myClass');</code></pre>
+                            <p data-i18n="selecting.querySelector.desc">Returns the first matching element</p>
+                            <div class="method-demo">
+                                <button class="demo-btn" data-method="query" data-i18n="selecting.tryIt">Try it!</button>
+                                <div class="demo-result query-target" data-i18n="selecting.firstMatch">First Match</div>
+                                <div class="demo-result query-target" data-i18n="selecting.secondMatch">Second Match</div>
+                            </div>
+                        </div>
+                        <div class="method-card">
+                            <h3 data-i18n="selecting.querySelectorAll.title">querySelectorAll</h3>
+                            <pre><code data-i18n="selecting.querySelectorAll.code">const elements = document.querySelectorAll('.myClass');</code></pre>
+                            <p data-i18n="selecting.querySelectorAll.desc">Returns a NodeList of all matches</p>
+                            <div class="method-demo">
+                                <button class="demo-btn" data-method="queryAll" data-i18n="selecting.tryIt">Try it!</button>
+                                <div class="demo-result all-target" data-i18n="selecting.item1">Item 1</div>
+                                <div class="demo-result all-target" data-i18n="selecting.item2">Item 2</div>
+                                <div class="demo-result all-target" data-i18n="selecting.item3">Item 3</div>
+                            </div>
+                        </div>
+                        <div class="method-card">
+                            <h3 data-i18n="selecting.getByClassName.title">getElementsByClassName</h3>
+                            <pre><code data-i18n="selecting.getByClassName.code">const elements = document.getElementsByClassName('myClass');</code></pre>
+                            <p data-i18n="selecting.getByClassName.desc">Returns a live HTMLCollection</p>
+                            <div class="method-demo">
+                                <button class="demo-btn" data-method="className" data-i18n="selecting.tryIt">Try it!</button>
+                                <div class="demo-result class-target" data-i18n="selecting.live1">Live 1</div>
+                                <div class="demo-result class-target" data-i18n="selecting.live2">Live 2</div>
+                            </div>
+                        </div>
+                        <!-- New: getElementsByTagName -->
+                        <div class="method-card">
+                            <h3 data-i18n="selecting.getByTagName.title">getElementsByTagName</h3>
+                            <pre><code data-i18n="selecting.getByTagName.code">const elements = document.getElementsByTagName('div');</code></pre>
+                            <p data-i18n="selecting.getByTagName.desc">Returns a live HTMLCollection by tag name</p>
+                            <div class="method-demo">
+                                <button class="demo-btn" data-method="tagName" data-i18n="selecting.tryIt">Try it!</button>
+                                <div class="demo-result tag-target">Div 1</div>
+                                <div class="demo-result tag-target">Div 2</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- New: Performance Comparison -->
+                    <div class="additional-content">
+                        <h3 class="content-subtitle" data-i18n="selecting.performanceTitle">Performance: Live vs Static Collections</h3>
+                        <div class="performance-comparison">
+                            <div class="performance-card live">
+                                <h4 data-i18n="selecting.performanceLive">Live Collections (getElementsBy*)</h4>
+                                <p data-i18n="selecting.performanceLiveDesc">Automatically update when DOM changes. Faster for repeated access but can cause unexpected behavior in loops.</p>
+                            </div>
+                            <div class="performance-card static">
+                                <h4 data-i18n="selecting.performanceStatic">Static Collections (querySelectorAll)</h4>
+                                <p data-i18n="selecting.performanceStaticDesc">Snapshot at time of query. Safer for iteration but doesn't reflect DOM changes automatically.</p>
+                            </div>
+                        </div>
+                        <p class="tip-box" data-i18n="selecting.performanceTip">💡 Tip: Use querySelectorAll for most cases. Use live collections when you need real-time updates.</p>
+                    </div>
+                    
+                    <!-- New: Selector Specificity Tips -->
+                    <div class="additional-content">
+                        <h3 class="content-subtitle" data-i18n="selecting.specificityTitle">Selector Specificity Tips</h3>
+                        <div class="tips-list">
+                            <div class="tip-item" data-i18n="selecting.specificityTip1">ID selectors (#id) are fastest but limit you to one element</div>
+                            <div class="tip-item" data-i18n="selecting.specificityTip2">Class selectors (.class) are flexible and performant</div>
+                            <div class="tip-item" data-i18n="selecting.specificityTip3">Complex selectors ('div > p.active') are slower but powerful</div>
+                            <div class="tip-item" data-i18n="selecting.specificityTip4">Cache selections when using multiple times</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Manipulating Content -->
+        <section id="content" class="section section-content-manipulation">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number" data-i18n="content.number">03</span>
+                    <h2 class="section-title" data-i18n="content.title">Manipulating Content</h2>
+                </div>
+                <div class="section-content">
+                    <div class="content-methods">
+                        <div class="content-card">
+                            <h3 data-i18n="content.innerHTML.title">innerHTML</h3>
+                            <pre><code data-i18n="content.innerHTML.code">element.innerHTML = '<strong>New HTML</strong>';</code></pre>
+                            <p data-i18n="content.innerHTML.desc">Gets/sets HTML content inside an element</p>
+                            <div class="interactive-demo">
+                                <div class="demo-output" id="inner-html-demo">
+                                    <p data-i18n="content.originalContent">Original content</p>
+                                </div>
+                                <button class="demo-btn" onclick="changeInnerHTML()" data-i18n="content.changeInnerHTML">Change innerHTML</button>
+                            </div>
+                        </div>
+                        <div class="content-card">
+                            <h3 data-i18n="content.textContent.title">textContent</h3>
+                            <pre><code data-i18n="content.textContent.code">element.textContent = 'Plain text';</code></pre>
+                            <p data-i18n="content.textContent.desc">Gets/sets plain text (no HTML parsing)</p>
+                            <div class="interactive-demo">
+                                <div class="demo-output" id="text-content-demo">
+                                    <p>Original <strong>content</strong></p>
+                                </div>
+                                <button class="demo-btn" onclick="changeTextContent()" data-i18n="content.changeTextContent">Change textContent</button>
+                            </div>
+                        </div>
+                        <div class="content-card">
+                            <h3 data-i18n="content.innerText.title">innerText</h3>
+                            <pre><code data-i18n="content.innerText.code">element.innerText = 'Visible text';</code></pre>
+                            <p data-i18n="content.innerText.desc">Gets/sets visible text (respects CSS styling)</p>
+                            <div class="interactive-demo">
+                                <div class="demo-output" id="inner-text-demo">
+                                    <p data-i18n="content.originalContent">Original content</p>
+                                    <p style="display:none;" data-i18n="content.hiddenText">Hidden text</p>
+                                </div>
+                                <button class="demo-btn" onclick="changeInnerText()" data-i18n="content.changeInnerText">Change innerText</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comparison-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th data-i18n="content.property">Property</th>
+                                    <th data-i18n="content.parsesHTML">Parses HTML</th>
+                                    <th data-i18n="content.respectsCSS">Respects CSS</th>
+                                    <th data-i18n="content.performance">Performance</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>innerHTML</code></td>
+                                    <td data-i18n="content.yes">✅ Yes</td>
+                                    <td data-i18n="content.no">❌ No</td>
+                                    <td data-i18n="content.slower">Slower</td>
+                                </tr>
+                                <tr>
+                                    <td><code>textContent</code></td>
+                                    <td data-i18n="content.no">❌ No</td>
+                                    <td data-i18n="content.no">❌ No</td>
+                                    <td data-i18n="content.fastest">Fastest</td>
+                                </tr>
+                                <tr>
+                                    <td><code>innerText</code></td>
+                                    <td data-i18n="content.no">❌ No</td>
+                                    <td data-i18n="content.yes">✅ Yes</td>
+                                    <td data-i18n="content.slower">Slower</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- New: Security Warning -->
+                    <div class="additional-content security-warning">
+                        <h3 class="content-subtitle" data-i18n="content.securityTitle">⚠️ Security: XSS Prevention</h3>
+                        <div class="warning-box">
+                            <p class="warning-text" data-i18n="content.securityWarning">Never use innerHTML with user input directly! This can lead to Cross-Site Scripting (XSS) attacks.</p>
+                            <div class="safe-approaches">
+                                <h4 data-i18n="content.securitySafe">Safe approach:</h4>
+                                <ul>
+                                    <li data-i18n="content.securitySanitize">Sanitize user input before inserting</li>
+                                    <li data-i18n="content.securityTextContent">Use textContent for plain text</li>
+                                    <li data-i18n="content.securityDOMMethods">Use DOM methods (createElement, textContent)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- New: insertAdjacentHTML -->
+                    <div class="additional-content">
+                        <h3 class="content-subtitle" data-i18n="content.insertAdjacentTitle">insertAdjacentHTML & insertAdjacentText</h3>
+                        <pre><code data-i18n="content.insertAdjacentCode">// Positions: 'beforebegin', 'afterbegin', 'beforeend', 'afterend'
+element.insertAdjacentHTML('beforeend', '<span>New</span>');
+element.insertAdjacentText('afterbegin', 'Text');</code></pre>
+                        <p data-i18n="content.insertAdjacentDesc">Insert HTML/text at specific positions without parsing the entire element</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Attributes -->
+        <section id="attributes" class="section section-attributes">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number" data-i18n="attributes.number">04</span>
+                    <h2 class="section-title" data-i18n="attributes.title">Attributes & Properties</h2>
+                </div>
+                <div class="section-content">
+                    <div class="attributes-demo">
+                        <div class="attribute-card">
+                            <h3 data-i18n="attributes.gettingSetting">Getting/Setting Attributes</h3>
+                            <pre><code data-i18n="attributes.gettingSettingCode">// Get attribute
+const src = element.getAttribute('src');
+
+// Set attribute
+element.setAttribute('src', 'new-image.jpg');
+
+// Remove attribute
+element.removeAttribute('disabled');
+
+// Check attribute
+element.hasAttribute('data-id');</code></pre>
+                        </div>
+                        <div class="attribute-card">
+                            <h3 data-i18n="attributes.dataAttributes">Data Attributes</h3>
+                            <pre><code data-i18n="attributes.dataAttributesCode">// HTML: <div data-user-id="123" data-role="admin"></div>
+
+// Access via dataset
+const userId = element.dataset.userId; // "123"
+const role = element.dataset.role;     // "admin"
+
+// Set via dataset
+element.dataset.userId = "456";</code></pre>
+                        </div>
+                    </div>
+                    <div class="live-attribute-demo">
+                        <h3 data-i18n="attributes.interactiveDemo">Interactive Demo</h3>
+                        <div class="demo-element" id="attr-demo" data-counter="0" data-name="Demo Element">
+                            <p><span data-i18n="attributes.counter">Counter:</span> <span id="counter-display">0</span></p>
+                            <p><span data-i18n="attributes.name">Name:</span> <span id="name-display" data-i18n="attributes.demoElement">Demo Element</span></p>
+                        </div>
+                        <div class="demo-controls">
+                            <button class="demo-btn" onclick="incrementCounter()" data-i18n="attributes.incrementCounter">Increment Counter</button>
+                            <button class="demo-btn" onclick="changeName()" data-i18n="attributes.changeName">Change Name</button>
+                            <button class="demo-btn" onclick="toggleAttribute()" data-i18n="attributes.toggleCustomAttr">Toggle Custom Attr</button>
+                        </div>
+                    </div>
+                    
+                    <!-- New: Boolean Attributes -->
+                    <div class="additional-content">
+                        <h3 class="content-subtitle" data-i18n="attributes.booleanAttrsTitle">Boolean Attributes</h3>
+                        <p data-i18n="attributes.booleanAttrsDesc">Some attributes are boolean - their presence means true, absence means false.</p>
+                        <pre><code data-i18n="attributes.booleanAttrsCode">// Boolean attributes: checked, disabled, readonly, required, hidden
+checkbox.checked = true;        // Property (recommended)
+checkbox.setAttribute('checked', ''); // Attribute way
+
+// Check if disabled
+if (input.disabled) { ... }
+if (input.hasAttribute('disabled')) { ... }</code></pre>
+                    </div>
+                    
+                    <!-- New: Dataset Best Practices -->
+                    <div class="additional-content">
+                        <h3 class="content-subtitle" data-i18n="attributes.datasetBestPractices">Dataset Best Practices</h3>
+                        <div class="tips-list">
+                            <div class="tip-item" data-i18n="attributes.datasetTip1">Use data-* for custom data storage</div>
+                            <div class="tip-item" data-i18n="attributes.datasetTip2">Access via dataset property (camelCase)</div>
+                            <div class="tip-item" data-i18n="attributes.datasetTip3">Great for storing state without global variables</div>
+                            <div class="tip-item" data-i18n="attributes.datasetTip4">Automatically synced with HTML attributes</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Creating Elements -->
+        <section id="creating" class="section section-creating">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number" data-i18n="creating.number">05</span>
+                    <h2 class="section-title" data-i18n="creating.title">Creating & Removing Elements</h2>
+                </div>
+                <div class="section-content">
+                    <div class="creation-methods">
+                        <div class="creation-card">
+                            <h3 data-i18n="creating.creatingTitle">Creating Elements</h3>
+                            <pre><code data-i18n="creating.creatingCode">// Create element
+const div = document.createElement('div');
+
+// Set content
+div.textContent = 'Hello World';
+div.className = 'my-class';
+
+// Append to DOM
+parent.appendChild(div);
+
+// Other insertion methods
+parent.append(div, anotherDiv);  // Multiple elements
+parent.prepend(div);             // At beginning
+parent.insertBefore(div, referenceNode);
+element.insertAdjacentHTML('beforeend', '<span>Hi</span>');</code></pre>
+                        </div>
+                        <div class="creation-card">
+                            <h3 data-i18n="creating.removingTitle">Removing Elements</h3>
+                            <pre><code data-i18n="creating.removingCode">// Modern way
+element.remove();
+
+// Traditional way
+parent.removeChild(element);
+
+// Replace element
+parent.replaceChild(newElement, oldElement);
+
+// Clear all children
+parent.innerHTML = '';
+// or
+parent.replaceChildren();</code></pre>
+                        </div>
+                    </div>
+                    <div class="live-creation-demo">
+                        <h3 data-i18n="creating.interactiveDemo">Interactive Demo</h3>
+                        <div class="creation-playground" id="creation-playground">
+                            <!-- Dynamic elements will be added here -->
+                        </div>
+                        <div class="demo-controls">
+                            <button class="demo-btn" onclick="addElement()" data-i18n="creating.addElement">Add Element</button>
+                            <button class="demo-btn" onclick="removeLastElement()" data-i18n="creating.removeLast">Remove Last</button>
+                            <button class="demo-btn" onclick="clearAllElements()" data-i18n="creating.clearAll">Clear All</button>
+                        </div>
+                    </div>
+                    
+                    <!-- New: Cloning Elements -->
+                    <div class="additional-content">
+                        <h3 class="content-subtitle" data-i18n="creating.cloneNodeTitle">Cloning Elements</h3>
+                        <pre><code data-i18n="creating.cloneNodeCode">// Shallow clone (no children)
+const clone = element.cloneNode();
+
+// Deep clone (with children)
+const deepClone = element.cloneNode(true);
+
+// Note: Event listeners are NOT cloned!</code></pre>
+                    </div>
+                    
+                    <!-- New: DocumentFragment -->
+                    <div class="additional-content">
+                        <h3 class="content-subtitle" data-i18n="creating.fragmentTitle">DocumentFragment for Batch Operations</h3>
+                        <pre><code data-i18n="creating.fragmentCode">// Create a fragment (not in DOM)
+const fragment = document.createDocumentFragment();
+
+// Add elements to fragment
+for (let i = 0; i < 100; i++) {
+    const li = document.createElement('li');
+    li.textContent = `Item ${i}`;
+    fragment.appendChild(li);
+}
+
+// Single DOM insertion (much faster!)
+list.appendChild(fragment);</code></pre>
+                        <p data-i18n="creating.fragmentDesc">DocumentFragment is a lightweight container. When appended, only its children are inserted - it disappears. Perfect for batch operations!</p>
+                        <p class="tip-box" data-i18n="creating.performanceTip">🚀 Performance Tip: When adding multiple elements, use DocumentFragment to minimize reflows. Each DOM insertion triggers reflow - batch them!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: DOM Traversal -->
+        <section id="traversal" class="section section-traversal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number" data-i18n="traversal.number">06</span>
+                    <h2 class="section-title" data-i18n="traversal.title">DOM Traversal</h2>
+                </div>
+                <div class="section-content">
+                    <div class="traversal-diagram">
+                        <div class="traversal-node parent-node" data-label="Parent">
+                            <div class="traversal-node prev-sibling" data-i18n="traversal.prevSibling" data-label="Previous Sibling"></div>
+                            <div class="traversal-node current-node" data-i18n="traversal.currentElement" data-label="Current Element">
+                                <div class="traversal-node first-child" data-i18n="traversal.firstChild" data-label="First Child"></div>
+                                <div class="traversal-node" data-i18n="traversal.child" data-label="Child">
+                                    <div class="traversal-node" data-i18n="traversal.grandchild" data-label="Grandchild"></div>
+                                </div>
+                                <div class="traversal-node last-child" data-i18n="traversal.lastChild" data-label="Last Child"></div>
+                            </div>
+                            <div class="traversal-node next-sibling" data-i18n="traversal.nextSibling" data-label="Next Sibling"></div>
+                        </div>
+                    </div>
+                    <div class="traversal-methods">
+                        <div class="traversal-group">
+                            <h3 data-i18n="traversal.parentNav">Parent Navigation</h3>
+                            <ul>
+                                <li data-i18n="traversal.parentNavCode"><code>element.parentNode</code> - Direct parent</li>
+                                <li data-i18n="traversal.parentNavCode2"><code>element.parentElement</code> - Parent element</li>
+                                <li data-i18n="traversal.parentNavCode3"><code>element.closest('.selector')</code> - Nearest ancestor matching selector</li>
+                            </ul>
+                        </div>
+                        <div class="traversal-group">
+                            <h3 data-i18n="traversal.childrenNav">Children Navigation</h3>
+                            <ul>
+                                <li data-i18n="traversal.childrenNavCode"><code>element.children</code> - Element children only</li>
+                                <li data-i18n="traversal.childrenNavCode2"><code>element.childNodes</code> - All nodes (including text)</li>
+                                <li data-i18n="traversal.childrenNavCode3"><code>element.firstElementChild</code> - First child element</li>
+                                <li data-i18n="traversal.childrenNavCode4"><code>element.lastElementChild</code> - Last child element</li>
+                            </ul>
+                        </div>
+                        <div class="traversal-group">
+                            <h3 data-i18n="traversal.siblingNav">Sibling Navigation</h3>
+                            <ul>
+                                <li data-i18n="traversal.siblingNavCode"><code>element.nextElementSibling</code> - Next sibling element</li>
+                                <li data-i18n="traversal.siblingNavCode2"><code>element.previousElementSibling</code> - Previous sibling element</li>
+                                <li data-i18n="traversal.siblingNavCode3"><code>element.nextSibling</code> - Next sibling (any node)</li>
+                                <li data-i18n="traversal.siblingNavCode4"><code>element.previousSibling</code> - Previous sibling (any node)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="live-traversal-demo">
+                        <h3 data-i18n="traversal.interactiveDemo">Interactive Demo</h3>
+                        <div class="traversal-playground" id="traversal-playground">
+                            <div class="traversal-item" id="trav-parent">
+                                <span>Parent</span>
+                                <div class="traversal-item" id="trav-child-1"><span data-i18n="traversal.child1">Child 1</span></div>
+                                <div class="traversal-item" id="trav-child-2"><span data-i18n="traversal.child2Selected">Child 2 (Selected)</span></div>
+                                <div class="traversal-item" id="trav-child-3"><span data-i18n="traversal.child3">Child 3</span></div>
+                            </div>
+                        </div>
+                        <div class="demo-controls">
+                            <button class="demo-btn" onclick="traverseTo('parent')" data-i18n="traversal.getParent">Get Parent</button>
+                            <button class="demo-btn" onclick="traverseTo('prev')" data-i18n="traversal.prevSiblingBtn">Previous Sibling</button>
+                            <button class="demo-btn" onclick="traverseTo('next')" data-i18n="traversal.nextSiblingBtn">Next Sibling</button>
+                            <button class="demo-btn" onclick="traverseTo('first')" data-i18n="traversal.firstChildBtn">First Child</button>
+                            <button class="demo-btn" onclick="traverseTo('last')" data-i18n="traversal.lastChildBtn">Last Child</button>
+                        </div>
+                        <div class="traversal-result" id="traversal-result" data-i18n="traversal.clickButton">
+                            Click a button to traverse from "Child 2"
+                        </div>
+                    </div>
+                    
+                    <!-- New: contains() Method -->
+                    <div class="additional-content">
+                        <h3 class="content-subtitle" data-i18n="traversal.containsTitle">contains() Method</h3>
+                        <pre><code data-i18n="traversal.containsCode">// Check if element contains another
+if (parent.contains(child)) {
+    console.log('Child is inside parent!');
+}
+
+// Useful for event delegation
+document.addEventListener('click', (e) => {
+    if (dropdown.contains(e.target)) {
+        // Click was inside dropdown
+    }
+});</code></pre>
+                    </div>
+                    
+                    <!-- New: matches() Method -->
+                    <div class="additional-content">
+                        <h3 class="content-subtitle" data-i18n="traversal.matchesTitle">matches() Method</h3>
+                        <pre><code data-i18n="traversal.matchesCode">// Check if element matches a selector
+if (element.matches('.active')) {
+    console.log('Element has .active class!');
+}
+
+// Common in event delegation
+container.addEventListener('click', (e) => {
+    if (e.target.matches('.delete-btn')) {
+        deleteItem(e.target);
+    }
+});</code></pre>
+                    </div>
+                    
+                    <!-- New: Practical Use Cases -->
+                    <div class="additional-content">
+                        <h3 class="content-subtitle" data-i18n="traversal.useCasesTitle">Practical Use Cases</h3>
+                        <div class="use-cases-grid">
+                            <div class="use-case" data-i18n="traversal.useCase1">Form validation - traverse to find related inputs</div>
+                            <div class="use-case" data-i18n="traversal.useCase2">Dropdown menus - check if click is inside/outside</div>
+                            <div class="use-case" data-i18n="traversal.useCase3">Accordion components - find siblings to close</div>
+                            <div class="use-case" data-i18n="traversal.useCase4">Tree views - navigate parent/child relationships</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Event Handling -->
+        <section id="events" class="section section-events">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number" data-i18n="events.number">07</span>
+                    <h2 class="section-title" data-i18n="events.title">Event Handling</h2>
+                </div>
+                <div class="section-content">
+                    <div class="event-basics">
+                        <div class="event-card">
+                            <h3 data-i18n="events.addingListeners">Adding Event Listeners</h3>
+                            <pre><code data-i18n="events.addingListenersCode">// Basic syntax
+element.addEventListener('click', function(event) {
+    console.log('Clicked!', event.target);
+});
+
+// With arrow function
+element.addEventListener('click', (e) => {
+    e.preventDefault();
+    console.log('Clicked!');
+});
+
+// Remove event listener
+element.removeEventListener('click', handlerFunction);</code></pre>
+                        </div>
+                        <div class="event-card">
+                            <h3 data-i18n="events.eventObject">Event Object Properties</h3>
+                            <pre><code data-i18n="events.eventObjectCode">event.target      // Element that triggered event
+event.currentTarget // Element with listener
+event.type        // Event type (e.g., 'click')
+event.timeStamp   // When event occurred
+event.preventDefault()  // Stop default behavior
+event.stopPropagation() // Stop bubbling</code></pre>
+                        </div>
+                    </div>
+                    <div class="event-types">
+                        <h3 data-i18n="events.commonEvents">Common Event Types</h3>
+                        <div class="event-types-grid">
+                            <div class="event-type">
+                                <h4 data-i18n="events.mouseEvents">Mouse Events</h4>
+                                <ul>
+                                    <li>click</li>
+                                    <li>dblclick</li>
+                                    <li>mouseenter</li>
+                                    <li>mouseleave</li>
+                                    <li>mousemove</li>
+                                </ul>
+                            </div>
+                            <div class="event-type">
+                                <h4 data-i18n="events.keyboardEvents">Keyboard Events</h4>
+                                <ul>
+                                    <li>keydown</li>
+                                    <li>keyup</li>
+                                    <li>keypress (deprecated)</li>
+                                </ul>
+                            </div>
+                            <div class="event-type">
+                                <h4 data-i18n="events.formEvents">Form Events</h4>
+                                <ul>
+                                    <li>submit</li>
+                                    <li>change</li>
+                                    <li>input</li>
+                                    <li>focus</li>
+                                    <li>blur</li>
+                                </ul>
+                            </div>
+                            <div class="event-type">
+                                <h4 data-i18n="events.documentEvents">Document Events</h4>
+                                <ul>
+                                    <li>DOMContentLoaded</li>
+                                    <li>load</li>
+                                    <li>scroll</li>
+                                    <li>resize</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="live-events-demo">
+                        <h3 data-i18n="events.interactiveDemo">Interactive Demo</h3>
+                        <div class="events-playground">
+                            <div class="event-box" id="event-box">
+                                <p data-i18n="events.interactWithMe">Interact with me!</p>
+                                <p class="event-log" id="event-log" data-i18n="events.eventLogHere">Event log will appear here</p>
+                            </div>
+                            <div class="event-controls">
+                                <input type="text" id="event-input" data-i18n-placeholder="events.typeHere" placeholder="Type here for input events">
+                                <button class="demo-btn" id="event-button" data-i18n="events.clickMe">Click Me</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- New: Event Listener Options -->
+                    <div class="additional-content">
+                        <h3 class="content-subtitle" data-i18n="events.eventOptionsTitle">Event Listener Options</h3>
+                        <pre><code data-i18n="events.eventOptionsCode">// Option object syntax
+element.addEventListener('click', handler, {
+    once: true,    // Auto-remove after first trigger
+    passive: true, // Won't call preventDefault()
+    capture: true  // Use capturing phase
+});
+
+// Common use: passive scroll listeners
+window.addEventListener('scroll', onScroll, { passive: true });</code></pre>
+                    </div>
+                    
+                    <!-- New: Custom Events -->
+                    <div class="additional-content">
+                        <h3 class="content-subtitle" data-i18n="events.customEventsTitle">Custom Events</h3>
+                        <pre><code data-i18n="events.customEventsCode">// Create custom event
+const event = new CustomEvent('userLoggedIn', {
+    detail: { username: 'john', id: 123 }
+});
+
+// Listen for it
+document.addEventListener('userLoggedIn', (e) => {
+    console.log('User:', e.detail.username);
+});
+
+// Dispatch it
+document.dispatchEvent(event);</code></pre>
+                    </div>
+                    
+                    <!-- New: Keyboard Event Properties -->
+                    <div class="additional-content">
+                        <h3 class="content-subtitle" data-i18n="events.keyboardPropsTitle">Keyboard Event Properties</h3>
+                        <pre><code data-i18n="events.keyboardPropsCode">event.key      // 'Enter', 'a', 'ArrowUp'
+event.code     // 'Enter', 'KeyA', 'ArrowUp'
+event.shiftKey // true if Shift held
+event.ctrlKey  // true if Ctrl held
+event.altKey   // true if Alt held
+event.metaKey  // true if Meta (Cmd/Win) held</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Event Delegation -->
+        <section id="delegation" class="section section-delegation">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number" data-i18n="delegation.number">08</span>
+                    <h2 class="section-title" data-i18n="delegation.title">Event Delegation & Bubbling</h2>
+                </div>
+                <div class="section-content">
+                    <div class="bubbling-demo">
+                        <h3 data-i18n="delegation.bubblingCapturing">Event Bubbling & Capturing</h3>
+                        <div class="bubbling-visual">
+                            <div class="bubble-level" id="bubble-outer">
+                                <span data-i18n="delegation.outer">Outer (Document)</span>
+                                <div class="bubble-level" id="bubble-middle">
+                                    <span data-i18n="delegation.middle">Middle (Body)</span>
+                                    <div class="bubble-level" id="bubble-inner">
+                                        <span data-i18n="delegation.inner">Inner (Button)</span>
+                                        <button class="bubble-btn" id="bubble-button" data-i18n="delegation.clickButton">Click Me</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bubble-log" id="bubble-log">
+                            <p data-i18n="delegation.clickToSee">Click the button to see event bubbling!</p>
+                        </div>
+                    </div>
+                    <div class="delegation-explanation">
+                        <div class="delegation-card">
+                            <h3 data-i18n="delegation.pattern">Event Delegation Pattern</h3>
+                            <pre><code data-i18n="delegation.patternCode">// Instead of adding listeners to each element:
+document.querySelectorAll('.item').forEach(item => {
+    item.addEventListener('click', handleClick);
+});
+
+// Add one listener to the parent:
+parent.addEventListener('click', (e) => {
+    if (e.target.matches('.item')) {
+        handleClick(e);
+    }
+});
+
+// Benefits:
+// ✅ Works for dynamically added elements
+// ✅ Uses less memory
+// ✅ Less code to manage</code></pre>
+                        </div>
+                    </div>
+                    <div class="live-delegation-demo">
+                        <h3 data-i18n="delegation.interactiveDemo">Interactive Demo - Delegation</h3>
+                        <div class="delegation-playground" id="delegation-playground">
+                            <button class="delegation-item">Item 1</button>
+                            <button class="delegation-item">Item 2</button>
+                            <button class="delegation-item">Item 3</button>
+                        </div>
+                        <div class="demo-controls">
+                            <button class="demo-btn" onclick="addDelegationItem()" data-i18n="delegation.addItem">Add Item</button>
+                        </div>
+                        <div class="delegation-result" id="delegation-result" data-i18n="delegation.clickAnyItem">
+                            Click any item - delegation handles all!
+                        </div>
+                    </div>
+                    
+                    <!-- New: stopPropagation vs stopImmediatePropagation -->
+                    <div class="additional-content">
+                        <h3 class="content-subtitle" data-i18n="delegation.stopPropagationTitle">stopPropagation vs stopImmediatePropagation</h3>
+                        <pre><code data-i18n="delegation.stopPropagationCode">// stopPropagation - stops bubbling to parents
+element.addEventListener('click', (e) => {
+    e.stopPropagation();
+    // Other listeners on THIS element still run
+});
+
+// stopImmediatePropagation - stops everything
+element.addEventListener('click', (e) => {
+    e.stopImmediatePropagation();
+    // No other listeners run, including on this element
+});</code></pre>
+                    </div>
+                    
+                    <!-- New: Real-World Delegation Patterns -->
+                    <div class="additional-content">
+                        <h3 class="content-subtitle" data-i18n="delegation.realWorldTitle">Real-World Delegation Patterns</h3>
+                        <pre><code data-i18n="delegation.realWorldCode">// Pattern 1: Dynamic list
+list.addEventListener('click', (e) => {
+    const item = e.target.closest('.list-item');
+    if (item) item.classList.toggle('selected');
+});
+
+// Pattern 2: Form with dynamic fields
+form.addEventListener('input', (e) => {
+    if (e.target.matches('input, textarea')) {
+        validateField(e.target);
+    }
+});
+
+// Pattern 3: Keyboard navigation
+document.addEventListener('keydown', (e) => {
+    if (e.target.matches('.editable')) {
+        handleEditKeydown(e);
+    }
+});</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 9: Styles & Classes -->
+        <section id="styles" class="section section-styles">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number" data-i18n="styles.number">09</span>
+                    <h2 class="section-title" data-i18n="styles.title">Styles & Classes</h2>
+                </div>
+                <div class="section-content">
+                    <div class="styles-methods">
+                        <div class="style-card">
+                            <h3 data-i18n="styles.inlineStyles">Inline Styles</h3>
+                            <pre><code data-i18n="styles.inlineStylesCode">// Set individual styles
+element.style.color = 'red';
+element.style.backgroundColor = 'blue';
+element.style.padding = '20px';
+
+// Set multiple styles
+Object.assign(element.style, {
+    color: 'white',
+    background: 'black',
+    padding: '10px'
+});
+
+// Get computed style
+const color = getComputedStyle(element).color;</code></pre>
+                        </div>
+                        <div class="style-card">
+                            <h3 data-i18n="styles.classListAPI">classList API</h3>
+                            <pre><code data-i18n="styles.classListAPICode">// Add class
+element.classList.add('active');
+
+// Remove class
+element.classList.remove('active');
+
+// Toggle class
+element.classList.toggle('active');
+
+// Check if has class
+element.classList.contains('active'); // true/false
+
+// Multiple classes
+element.classList.add('a', 'b', 'c');
+element.classList.remove('a', 'b');
+
+// Replace class
+element.classList.replace('old', 'new');</code></pre>
+                        </div>
+                    </div>
+                    <div class="live-styles-demo">
+                        <h3 data-i18n="styles.interactiveDemo">Interactive Demo</h3>
+                        <div class="styles-playground">
+                            <div class="style-box" id="style-box">
+                                <p data-i18n="styles.styleMe">Style Me!</p>
+                            </div>
+                        </div>
+                        <div class="demo-controls">
+                            <button class="demo-btn" onclick="toggleStyle('highlight')" data-i18n="styles.toggleHighlight">Toggle Highlight</button>
+                            <button class="demo-btn" onclick="toggleStyle('rotate')" data-i18n="styles.toggleRotate">Toggle Rotate</button>
+                            <button class="demo-btn" onclick="toggleStyle('grow')" data-i18n="styles.toggleGrow">Toggle Grow</button>
+                            <button class="demo-btn" onclick="randomColor()" data-i18n="styles.randomColor">Random Color</button>
+                        </div>
+                    </div>
+                    
+                    <!-- New: CSS Custom Properties -->
+                    <div class="additional-content">
+                        <h3 class="content-subtitle" data-i18n="styles.cssVariablesTitle">CSS Custom Properties (Variables)</h3>
+                        <pre><code data-i18n="styles.cssVariablesCode">// Read CSS variable
+const color = getComputedStyle(element)
+    .getPropertyValue('--main-color');
+
+// Set CSS variable on element
+element.style.setProperty('--main-color', 'blue');
+
+// Set on :root for global change
+document.documentElement.style
+    .setProperty('--theme-color', '#FF6B6B');</code></pre>
+                    </div>
+                    
+                    <!-- New: requestAnimationFrame -->
+                    <div class="additional-content">
+                        <h3 class="content-subtitle" data-i18n="styles.rafTitle">requestAnimationFrame for Smooth Animations</h3>
+                        <pre><code data-i18n="styles.rafCode">// Smooth animation with rAF
+function animate(element, target) {
+    const current = element.offsetLeft;
+    
+    if (Math.abs(current - target) < 1) {
+        element.style.left = target + 'px';
+        return;
+    }
+    
+    element.style.left = current + (target - current) * 0.1 + 'px';
+    requestAnimationFrame(() => animate(element, target));
+}
+
+// Start animation
+animate(element, 500);</code></pre>
+                        <p data-i18n="styles.rafDesc">requestAnimationFrame syncs with browser's refresh rate (usually 60fps), providing smoother animations than setInterval.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 10: Playground -->
+        <section id="playground" class="section section-playground">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number" data-i18n="playground.number">10</span>
+                    <h2 class="section-title" data-i18n="playground.title">Interactive Playground</h2>
+                </div>
+                <div class="section-content">
+                    <div class="playground-container">
+                        <div class="code-editor">
+                            <div class="editor-header">
+                                <span data-i18n="playground.jsEditor">JavaScript Editor</span>
+                                <button class="run-btn" onclick="runCode()" data-i18n="playground.runCode">▶ Run Code</button>
+                            </div>
+                            <textarea id="code-input" data-example="default" spellcheck="false" data-i18n="playground.defaultCode">// Try writing your own DOM code!
+// Example: 
+const output = document.getElementById('playground-output');
+output.innerHTML = '<h3>Hello from your code!</h3>';
+output.style.color = '#FF6B6B';
+
+// Try creating elements
+const newDiv = document.createElement('div');
+newDiv.className = 'created-element';
+newDiv.textContent = 'I was created dynamically!';
+newDiv.style.cssText = 'padding: 10px; margin: 10px; background: #FFE66D; border: 3px solid black;';
+output.appendChild(newDiv);
+
+// Try adding an event listener
+newDiv.addEventListener('click', function() {
+    this.style.background = this.style.background === 'rgb(255, 107, 107)' ? '#FFE66D' : '#FF6B6B';
+    this.textContent = 'I was clicked!';
+});</textarea>
+                        </div>
+                        <div class="playground-output">
+                            <div class="output-header">
+                                <span data-i18n="playground.output">Output</span>
+                                <button class="clear-btn" onclick="clearOutput()" data-i18n="playground.clear">Clear</button>
+                            </div>
+                            <div id="playground-output">
+                                <p data-i18n="playground.outputPlaceholder">Your output will appear here...</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="code-examples">
+                        <h3 data-i18n="playground.quickExamples">Quick Examples</h3>
+                        <div class="examples-grid">
+                            <button class="example-btn" onclick="loadExample('select')" data-i18n="playground.selectElements">Select Elements</button>
+                            <button class="example-btn" onclick="loadExample('create')" data-i18n="playground.createElements">Create Elements</button>
+                            <button class="example-btn" onclick="loadExample('events')" data-i18n="playground.eventHandling">Event Handling</button>
+                            <button class="example-btn" onclick="loadExample('traverse')" data-i18n="playground.domTraversal">DOM Traversal</button>
+                            <button class="example-btn" onclick="loadExample('styles')" data-i18n="playground.stylesClasses">Styles & Classes</button>
+                            <button class="example-btn" onclick="loadExample('animation')" data-i18n="playground.animation">Animation</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 11: Performance & Best Practices (NEW) -->
+        <section id="performance" class="section section-performance">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number" data-i18n="performance.number">11</span>
+                    <h2 class="section-title" data-i18n="performance.title">Performance & Best Practices</h2>
+                </div>
+                <div class="section-content">
+                    <!-- Reflow & Repaint -->
+                    <div class="performance-section">
+                        <h3 class="content-subtitle" data-i18n="performance.reflowTitle">Understanding Reflow & Repaint</h3>
+                        <p data-i18n="performance.reflowDesc">When you modify the DOM, the browser may need to recalculate layout and redraw pixels.</p>
+                        <div class="reflow-repaint-grid">
+                            <div class="reflow-box">
+                                <h4 data-i18n="performance.reflow">Reflow</h4>
+                                <p data-i18n="performance.reflowDef">Recalculating the layout when dimensions change. Expensive!</p>
+                                <h5 data-i18n="performance.reflowTriggerTitle">Triggers Reflow:</h5>
+                                <ul>
+                                    <li data-i18n="performance.reflowTriggers.0">Changing width, height, margins, padding</li>
+                                    <li data-i18n="performance.reflowTriggers.1">Adding/removing elements</li>
+                                    <li data-i18n="performance.reflowTriggers.2">Changing font size or family</li>
+                                    <li data-i18n="performance.reflowTriggers.3">Reading layout properties (offsetWidth, scrollTop, etc.)</li>
+                                </ul>
+                            </div>
+                            <div class="repaint-box">
+                                <h4 data-i18n="performance.repaint">Repaint</h4>
+                                <p data-i18n="performance.repaintDef">Redrawing pixels when colors change. Less expensive.</p>
+                                <h5 data-i18n="performance.repaintTriggerTitle">Triggers Repaint:</h5>
+                                <ul>
+                                    <li data-i18n="performance.repaintTriggers.0">Changing colors (color, background, border-color)</li>
+                                    <li data-i18n="performance.repaintTriggers.1">Changing visibility</li>
+                                    <li data-i18n="performance.repaintTriggers.2">Changing opacity</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Optimization Techniques -->
+                    <div class="performance-section">
+                        <h3 class="content-subtitle" data-i18n="performance.optimizationTitle">Optimization Techniques</h3>
+                        
+                        <div class="optimization-card">
+                            <h4 data-i18n="performance.optimization1">Batch DOM Changes</h4>
+                            <pre><code data-i18n="performance.optimization1Code">// Bad - multiple reflows
+for (let i = 0; i < 100; i++) {
+    const div = document.createElement('div');
+    container.appendChild(div); // Reflow each time!
+}
+
+// Good - single reflow
+const fragment = document.createDocumentFragment();
+for (let i = 0; i < 100; i++) {
+    const div = document.createElement('div');
+    fragment.appendChild(div);
+}
+container.appendChild(fragment); // Single reflow</code></pre>
+                        </div>
+                        
+                        <div class="optimization-card">
+                            <h4 data-i18n="performance.optimization2">Use CSS Classes Instead of Inline Styles</h4>
+                            <pre><code data-i18n="performance.optimization2Code">// Bad - multiple style changes
+element.style.width = '100px';
+element.style.height = '100px';
+element.style.background = 'red';
+
+// Good - single class change
+element.classList.add('styled');</code></pre>
+                        </div>
+                        
+                        <div class="optimization-card">
+                            <h4 data-i18n="performance.optimization3">Read Then Write</h4>
+                            <pre><code data-i18n="performance.optimization3Code">// Bad - forces reflow each time
+const h1 = element1.offsetHeight;
+element1.style.height = h1 + 10 + 'px';
+const h2 = element2.offsetHeight; // Forced reflow!
+element2.style.height = h2 + 10 + 'px';
+
+// Good - batch reads, then writes
+const h1 = element1.offsetHeight;
+const h2 = element2.offsetHeight;
+element1.style.height = h1 + 10 + 'px';
+element2.style.height = h2 + 10 + 'px';</code></pre>
+                        </div>
+                        
+                        <div class="optimization-card">
+                            <h4 data-i18n="performance.optimization4">Hide During Changes</h4>
+                            <pre><code data-i18n="performance.optimization4Code">// Temporarily hide element
+element.style.display = 'none';
+// Make many changes...
+element.style.display = 'block';
+// Single reflow when showing</code></pre>
+                        </div>
+                    </div>
+                    
+                    <!-- Virtual DOM Concept -->
+                    <div class="performance-section">
+                        <h3 class="content-subtitle" data-i18n="performance.virtualDOMTitle">Virtual DOM Concept</h3>
+                        <p data-i18n="performance.virtualDOMDesc">Libraries like React use a Virtual DOM to minimize real DOM operations:</p>
+                        <div class="virtual-dom-steps">
+                            <div class="vdom-step" data-i18n="performance.virtualDOMStep1">Changes are made to a JavaScript object (Virtual DOM)</div>
+                            <div class="vdom-step" data-i18n="performance.virtualDOMStep2">Virtual DOM is compared with previous version (diffing)</div>
+                            <div class="vdom-step" data-i18n="performance.virtualDOMStep3">Only the differences are applied to real DOM</div>
+                            <div class="vdom-step" data-i18n="performance.virtualDOMStep4">This batches updates and minimizes reflows</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Common Pitfalls -->
+                    <div class="performance-section">
+                        <h3 class="content-subtitle" data-i18n="performance.pitfallsTitle">Common Pitfalls to Avoid</h3>
+                        <div class="pitfalls-grid">
+                            <div class="pitfall-item" data-i18n="performance.pitfall1">❌ Reading layout properties in loops</div>
+                            <div class="pitfall-item" data-i18n="performance.pitfall2">❌ Appending elements one by one</div>
+                            <div class="pitfall-item" data-i18n="performance.pitfall3">❌ Using innerHTML in tight loops</div>
+                            <div class="pitfall-item" data-i18n="performance.pitfall4">❌ Not removing event listeners</div>
+                            <div class="pitfall-item" data-i18n="performance.pitfall5">❌ Modifying the DOM during animations</div>
+                            <div class="pitfall-item" data-i18n="performance.pitfall6">❌ Using synchronous XMLHttpRequest</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Roadmap Sidebar -->
+    <aside class="roadmap-sidebar" id="roadmap-sidebar">
+        <div class="roadmap-header">
+            <h3 data-i18n="roadmap.title">Learning Roadmap</h3>
+            <button class="roadmap-close-btn" id="roadmap-close-btn" aria-label="Close roadmap">
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="3" fill="none">
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                    <line x1="6" y1="18" x2="18" y2="6"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="roadmap-progress">
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="progress-info">
+                <span class="progress-text" id="progress-text" data-i18n="roadmap.progress">0 of 11 completed</span>
+                <button class="clear-progress-btn" id="clear-progress-btn" data-i18n="roadmap.clearProgress">Clear Progress</button>
+            </div>
+        </div>
+        <ul class="roadmap-list" id="roadmap-list">
+            <li class="roadmap-item" data-section="intro">
+                <span class="roadmap-number">01</span>
+                <span class="roadmap-title" data-i18n="nav.intro">Intro</span>
+                <span class="roadmap-status"></span>
+            </li>
+            <li class="roadmap-item" data-section="selecting">
+                <span class="roadmap-number">02</span>
+                <span class="roadmap-title" data-i18n="nav.selecting">Selecting</span>
+                <span class="roadmap-status"></span>
+            </li>
+            <li class="roadmap-item" data-section="content">
+                <span class="roadmap-number">03</span>
+                <span class="roadmap-title" data-i18n="nav.content">Content</span>
+                <span class="roadmap-status"></span>
+            </li>
+            <li class="roadmap-item" data-section="attributes">
+                <span class="roadmap-number">04</span>
+                <span class="roadmap-title" data-i18n="nav.attributes">Attributes</span>
+                <span class="roadmap-status"></span>
+            </li>
+            <li class="roadmap-item" data-section="creating">
+                <span class="roadmap-number">05</span>
+                <span class="roadmap-title" data-i18n="nav.creating">Creating</span>
+                <span class="roadmap-status"></span>
+            </li>
+            <li class="roadmap-item" data-section="traversal">
+                <span class="roadmap-number">06</span>
+                <span class="roadmap-title" data-i18n="nav.traversal">Traversal</span>
+                <span class="roadmap-status"></span>
+            </li>
+            <li class="roadmap-item" data-section="events">
+                <span class="roadmap-number">07</span>
+                <span class="roadmap-title" data-i18n="nav.events">Events</span>
+                <span class="roadmap-status"></span>
+            </li>
+            <li class="roadmap-item" data-section="delegation">
+                <span class="roadmap-number">08</span>
+                <span class="roadmap-title" data-i18n="nav.delegation">Delegation</span>
+                <span class="roadmap-status"></span>
+            </li>
+            <li class="roadmap-item" data-section="styles">
+                <span class="roadmap-number">09</span>
+                <span class="roadmap-title" data-i18n="nav.styles">Styles</span>
+                <span class="roadmap-status"></span>
+            </li>
+            <li class="roadmap-item" data-section="playground">
+                <span class="roadmap-number">10</span>
+                <span class="roadmap-title" data-i18n="nav.playground">Playground</span>
+                <span class="roadmap-status"></span>
+            </li>
+            <li class="roadmap-item" data-section="performance">
+                <span class="roadmap-number">11</span>
+                <span class="roadmap-title" data-i18n="nav.performance">Performance</span>
+                <span class="roadmap-status"></span>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Mobile Roadmap Toggle -->
+    <button class="roadmap-mobile-toggle" id="roadmap-mobile-toggle" aria-label="Show roadmap">
+        <span class="roadmap-icon">📋</span>
+        <span class="roadmap-badge" id="roadmap-badge">0/11</span>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-text" data-i18n="footer.builtWith">Built with 💛 to help you master the DOM</p>
+                <p class="footer-tagline" data-i18n="footer.keepLearning">Keep learning, keep building!</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
